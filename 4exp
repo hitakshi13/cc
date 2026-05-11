@@ -1,0 +1,134 @@
+Open Salesforce login page:
+Salesforce Login
+Enter username and password.
+Click:
+Login
+
+Step 2: Open Setup
+Click ⚙️ Gear icon at top-right corner.
+Click:
+Setup
+
+Step 3: Open Object Manager
+In Setup search bar type:
+Object Manager
+Open:
+Object Manager
+
+Step 4: Create Student Object
+Click:
+Create → Custom Object
+Fill details:
+Field	Value
+Label	Student
+Plural Label	Students
+Object Name	Student
+Click:
+Save
+
+Step 5: Create Fields
+
+A. Create Age Field
+Open:
+Student → Fields & Relationships
+Click:
+New
+Select:
+Number
+Click:
+Next
+Enter:
+Age
+Click:
+Next → Next → Save
+
+B. Create Course Field
+Click:
+New
+Select:
+Text
+Click Next.
+Enter:
+Course
+Click:
+Next → Next → Save
+
+Step 6: Create Student Tab
+In Setup search:
+Tabs
+Open:
+Tabs
+Scroll to:
+Custom Object Tabs
+Click:
+New
+Select Object:
+Student
+Select any Tab Style/Icon.
+Click:
+Next → Next → Save
+
+Step 7: Open App Manager
+In Setup search:
+App Manager
+Open:
+App Manager
+
+Step 8: Create Lightning App
+Click:
+New Lightning App
+Fill details:
+Field	Example
+App Name	Student App
+Description	Student Management Application
+Click:
+Next
+
+Step 9: Configure App
+App Options
+Leave default settings.
+Click:
+Next
+Utility Items
+Optional.
+Click:
+Next
+
+Step 10: Add Navigation Items
+Search:
+Student
+Select:
+Student
+Click:
+>
+Student moves to Selected Items.
+Click:
+Next
+
+Step 11: Assign User Profiles
+Select:
+System Administrator
+Click:
+Save & Finish
+
+Step 12: Open App Launcher
+Click App Launcher (9 dots icon).
+Click:
+View All
+Search:
+Student App
+Open:
+Student App
+
+Step 13: Add Student Records
+Open:
+Students
+Click:
+New
+Fill details:
+Field	Example
+Student Name	Rahul Sharma
+Age	20
+Course	Computer Engineering
+Click:
+Save

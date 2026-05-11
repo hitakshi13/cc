@@ -1,0 +1,21 @@
+public class MySampleApexClass {
+
+    public Double myValue = 0;
+
+    public Double get() {
+
+        myValue = myValue + 10;
+
+        return myValue;
+    }
+}
+
+
+
+
+
+MySampleApexClass m = new MySampleApexClass();
+
+Double value = m.get();
+
+System.debug('valued=' + value);

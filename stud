@@ -1,0 +1,144 @@
+public class StudentController {
+
+    public static void addStudent(String name, Integer age, String course) {
+
+        Student__c s = new Student__c();
+
+        s.Name = name;
+        s.Age__c = age;
+        s.Course__c = course;
+
+        insert s;
+    }
+}
+
+StudentController.addStudent(
+    'Rahul',
+    20,
+    'Computer'
+);
+
+
+
+
+
+
+
+STEP 2: Open Setup
+
+
+Click ⚙️ Gear icon (top-right)
+
+
+Click:
+
+
+Setup
+
+STEP 3: Open Object Manager
+In Setup search bar type:
+Object Manager
+Click Object Manager.
+
+STEP 4: Create Student Object
+
+
+Click:
+
+
+Create → Custom Object
+Fill details:
+FieldValueLabelStudentPlural LabelStudentsObject NameStudent
+Click:
+Save
+
+STEP 5: Create Age Field
+Open:
+Student → Fields & Relationships
+Click:
+New
+Select:
+Number
+Click Next.
+Fill:
+| Field Label | Age |
+Click:
+Next → Next → Save
+
+STEP 6: Create Email Field
+Click:
+New
+Select:
+Email
+Click Next.
+Fill:
+| Field Label | Email |
+Save.
+
+STEP 7: Create Course Field
+Click:
+New
+Select:
+Text
+Click Next.
+Fill:
+| Field Label | Course |
+Save.
+
+STEP 8: Open Developer Console
+
+
+Click ⚙️ Gear icon
+
+
+Click:
+
+
+Developer Console
+
+STEP 9: Create Apex Class
+Inside Developer Console:
+Click:
+File → New → Apex Class
+Class Name:
+StudentController
+Click OK.
+
+STEP 10: Paste Apex Code
+public class StudentController {    public static void addStudent(String name, Integer age, String email, String course) {        Student__c s = new Student__c();        s.Name = name;        s.Age__c = age;        s.Email__c = email;        s.Course__c = course;        insert s;    }    public static List<Student__c> getStudents() {        return [SELECT Id, Name, Age__c, Email__c, Course__c                FROM Student__c];    }}
+Save using:
+Ctrl + S
+
+STEP 11: Create Validation Rule
+Go back to Setup.
+Open:
+Object Manager → Student
+Click:
+Validation Rules
+Click:
+New
+Fill:
+FieldValueRule NameAge_Validation
+Formula:
+Age__c < 18
+Error Message:
+Student must be at least 18 years old.
+Click Save.
+
+STEP 12: Test Apex Code
+Go to:
+Developer Console → Debug → Open Execute Anonymous Window
+Paste:
+StudentController.addStudent(    'Rahul Sharma',    20,    'rahul@email.com',    'Computer Engineering');
+Click:
+Execute
+
+STEP 13: Check Inserted Record
+Go to:
+App Launcher → Student
+You will see the student record.
+
+STEP 14: Test Validation
+Run:
+StudentController.addStudent(    'Amit',    16,    'amit@email.com',    'IT');
+Salesforce gives validation error because age is below 18.
